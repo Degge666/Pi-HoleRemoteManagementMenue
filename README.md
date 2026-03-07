@@ -1,31 +1,81 @@
-# Pi-Hole Remote Management Tool 🛠️
+# Pi-Hole Remote Management Menu V0.2 (α) 🛠️
 
-A lightweight, interactive Bash script to manage your Pi-Hole instance remotely via SSH. It provides a clean dashboard view and quick access to essential maintenance tasks.
+A clean, interactive Bash menu script to comfortably manage your **remote Pi-Hole** installation over SSH — from one place, without constantly typing commands.
 
-## Features
-- 📊 **Live Status Dashboard:** Real-time view of Pi-Hole status, IP address, and CPU temperature.
-- ⚡ **SSH Master Sessions:** Uses SSH Multiplexing for lightning-fast command execution after the initial login.
-- 🚫 **AdBlock Control:** Toggle blocking ON/OFF or set a timed disable (e.g., for 300 seconds).
-- 🧹 **DNS Cache Flush:** One-click local DNS cache clearing (supports macOS, Linux, and Windows/WSL).
-- 🔄 **Integrated Updates:** Run system updates and Pi-Hole updates simultaneously.
-- 📺 **Streaming Fixes:** Quick-access patterns for managing YouTube and Spotify ad-blocking.
-- 🍏 **macOS Optimized:** Includes AppleScript support to gracefully close the terminal window on exit.
+Perfect for people who run Pi-Hole on a Raspberry Pi (or similar) and want fast access from their daily driver (macOS, Linux, Windows/WSL).
+
+## License
+
+This project is licensed under the **MIT License** – see the [LICENSE](LICENSE) file for details.
+
+## Main Features
+
+- 📊 **Beautiful live header dashboard**  
+  - Shows: connection status, remote IP, CPU temperature, Pi-Hole enabled/disabled
+
+- ⚡ **SSH ControlMaster / multiplexing**  
+  - Only one password / key prompt → all following commands are instant
+
+- 🚦 **Quick Pi-Hole controls**  
+  - Enable / Disable / Timed disable  
+  - Reload DNS  
+  - Set or change admin password  
+  - Open web interface in default browser
+
+- 🛠️ **One-click full update**  
+  - `apt update && apt full-upgrade && pihole -up` in one go
+
+- 🎥 **Streaming & gaming domain fixes** (Domain Shield submenu)  
+  - Quick toggle for **Spotify ads**  
+  - Block / Allow **any custom domain** on the fly
+
+- 🖥️ **System monitoring & maintenance**  
+  - Launch `padd.sh` (beautiful dashboard)  
+  - Launch `htop`  
+  - Reboot / Shutdown remote Pi  
+  - Open full interactive remote shell
+
+- 🔧 **Smart first-run setup**  
+  - Hostname + username only asked once → saved inside script
+
+- 🖥️ **Cross-platform starter files** (auto-created)  
+  - Windows → `start_pi_control.bat` (uses Git Bash)  
+  - macOS → `pi-control.sh` (double-click friendly)
+
+- 🍎 **macOS bonus**:
+  - closes terminal window gracefully on exit
 
 ## Prerequisites
-- **Local:** Bash environment (Linux, macOS, or WSL on Windows).
-- **Remote:** A running Pi-Hole instance with SSH access enabled.
-- **Dependencies:** `ssh`, `vcgencmd` (for temperature), `padd.sh` (optional, for status monitor).
 
-## Installation & Usage
-1. Clone this repository or download the script.
-2. Make it executable:
+**Local machine**
+- Bash (macOS, Linux, Git Bash, WSL, …)
+- `ssh` client installed
+- Write permission in script directory (to save config & create starter)
+
+**Remote Raspberry Pi / server**
+- SSH server running
+- User with `sudo` rights (for pihole & apt commands)
+- `vcgencmd` available (temperature reading – usually pre-installed on Raspberry Pi OS)
+- Optional but recommended: `padd.sh` in home directory (for option 1)
+
+## Installation & Quick Start
+
+1. Download or clone the script
+
+2. Make it executable
    ```bash
    chmod +x pi-control.sh
 3. Run the script:
    ```bash
    ./pi-control.sh
+   
+→ First run: enter hostname (e.g. raspberrypi.local) and username
+→ Script creates starter files and saves config inside itself
 
-## Configuration
-On the first run, the script will prompt you for your Pi's Hostname/IP and Username. These values are stored locally within the script using a self-updating mechanism, so you won't have to enter them again.
-
-Note for GitHub Contributors: Please ensure your PI_NAME_AND_SUFFIX and PI_USER variables are empty before committing changes to avoid leaking personal data.
+## Security Notes for GitHub / Sharing
+Before you commit or share the script:
+- Make sure these two lines are empty:r share the script:
+   ```bash
+   PI_NAME_AND_SUFFIX=""
+   PI_USER=""
+The script automatically fills and persists them when you run it — do not commit personal values!
